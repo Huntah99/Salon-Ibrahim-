@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Coiffure Ibrahim | Salé</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- BRAND COLORS --- */
+        :root {
+            --primary: #0F172A; /* Deep Navy Blue */
+            --accent: #3B82F6; /* Bright Royal Blue */
+            --silver: #E2E8F0; /* Light Silver/Grey */
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #F8FAFC; 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+
+        h1, h2, h3 { 
+            font-family: 'Oswald', sans-serif; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--accent);
+            color: var(--white);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn:hover { background-color: var(--primary); transform: translateY(-3px); }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: var(--primary);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .logo { color: var(--white); font-size: 1.5rem; font-weight: bold; font-family: 'Oswald', sans-serif; }
+        .nav-contact { color: var(--silver); font-size: 0.9rem; display: flex; align-items: center; gap: 10px; }
+        .nav-contact a { color: var(--accent); font-weight: bold; text-decoration: none; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.6)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--white); }
+        .hero p { font-size: 1.2rem; color: var(--silver); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- FEATURES STRIP --- */
+        .features {
+            background: var(--primary);
+            color: var(--white);
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .feature-item { margin: 10px 20px; }
+        .feature-item strong { display: block; font-size: 1.5rem; color: var(--accent); }
+
+        /* --- SERVICES --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-header span { color: var(--accent); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+
+        /* --- GALLERY GRID (IMAGES) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .gallery-img:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* --- INFO: HOURS & MAP --- */
+        .info-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            background: var(--white);
+            padding: 60px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .hours-row.today { color: var(--accent); font-weight: bold; }
+
+        /* --- BOOKING FORM --- */
+        .booking-section { background: var(--primary); color: var(--white); text-align: center; }
+        .booking-section h2 { color: var(--white); }
+        .form-wrapper {
+            background: var(--white);
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto 0;
+            border-radius: 8px;
+            color: var(--text-dark);
+        }
+        input, select {
+            width: 100%; padding: 15px; margin-bottom: 20px;
+            border: 2px solid #eee; border-radius: 4px; font-size: 1rem;
+        }
+        input:focus, select:focus { border-color: var(--accent); outline: none; }
+        label { display: block; text-align: left; margin-bottom: 8px; font-weight: bold; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020617;
+            color: #94A3B8;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        /* MOBILE TWEAKS */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .info-container { padding: 30px; }
+            .features { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">COIFFURE IBRAHIM</div>
+        <div class="nav-contact">
+            <span>Salé, Av. Ibn Sina</span>
+            <a href="tel:0661537249" class="btn" style="padding: 10px 20px; margin-left: 15px; font-size: 0.8rem;">Call Now</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <h1>Expert Cuts.<br>Every Single Day.</h1>
+            <p>Rated 4.9/5 stars. The most trusted salon in Salé for modern styling and classic grooming.</p>
+            <a href="#booking" class="btn">Book Appointment</a>
+        </div>
+    </header>
+
+    <div class="features">
+        <div class="feature-item">
+            <strong>4.9 ★★★★★</strong>
+            <small>Google Rating</small>
+        </div>
+        <div class="feature-item">
+            <strong>Open 7 Days</strong>
+            <small>10 AM - 10 PM</small>
+        </div>
+        <div class="feature-item">
+            <strong>Professional</strong>
+            <small>Top Tier Service</small>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="section-header">
+            <span>Our Menu</span>
+            <h2>Services & Pricing</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>✂️ Precision Haircut</h3>
+                <p>Classic cut, fade, or modern styling. Finished with product.</p>
+            </div>
+            <div class="service-card">
+                <h3>💈 Beard Grooming</h3>
+                <p>Trimming, shaping, and hot towel razor finish.</p>
+            </div>
+            <div class="service-card">
+                <h3>🔥 Keratin Treatment</h3>
+                <p>Straightening and hair care treatments for smooth texture.</p>
+            </div>
+            <div class="service-card">
+                <h3>✨ Facial Care</h3>
+                <p>Deep cleaning, black mask, and skin rejuvenation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: var(--white);">
+        <div class="section-header">
+            <span>The Vibe</span>
+            <h2>Inside Our Salon</h2>
+            <p style="color: var(--text-light);">Professional equipment. Clean environment. Skilled hands.</p>
+        </div>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800&auto=format&fit=crop" class="gallery-img" alt="Haircut">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=800&auto=format&fit=crop" class="gallery-img" alt="Barber Tools">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=800&auto=format&fit=crop" class="gallery-img" alt="Styling">
+            <img src="https://images.unsplash.com/photo-1503951914875-befbb64918d3?q=80&w=800&auto=format&fit=crop" class="gallery-img" alt="Salon Chair">
+        </div>
+    </section>
+
+    <section class="section" style="background-color: #F1F5F9;">
+        <div class="section-header">
+            <h2>Visit Us</h2>
+        </div>
+        <div class="info-container">
+            <div>
+                <h3 style="margin-bottom: 20px;">Opening Hours</h3>
+                <div class="hours-row"><span>Monday</span> <span>10:00 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span>Tuesday</span> <span>10:00 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span>Wednesday</span> <span>10:00 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span>Thursday</span> <span>10:00 AM – 10:00 PM</span></div>
+                <div class="hours-row today"><span>Friday</span> <span>10:00 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span>Saturday</span> <span>10:00 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span>Sunday</span> <span>10:00 AM – 10:00 PM</span></div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 20px;">Location</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    <strong>Salon Coiffure Ibrahim</strong><br>
+                    Av. Ibn Sina, Salé<br>
+                    Code: 26R9+Q62
+                </p>
+                <a href="https://www.google.com/maps/place/Salon+Coiffure+Ibrahim" target="_blank" class="btn" style="width: 100%; text-align: center; background: var(--primary);">
+                    📍 Open Google Maps
+                </a>
+                <br><br>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    *We are located on the main avenue. Call us if you need directions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section section" style="max-width: 100%;">
+        <div class="section-header">
+            <span style="color: var(--silver);">Reservations</span>
+            <h2>Book Your Spot</h2>
+        </div>
+        <div class="form-wrapper">
+            <form id="whatsappForm">
+                <label>Name</label>
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <label>Service</label>
+                <select id="service">
+                    <option value="Haircut">Haircut</option>
+                    <option value="Beard Trim">Beard Trim</option>
+                    <option value="Hair + Beard">Hair + Beard</option>
+                    <option value="Keratin/Treatment">Keratin / Treatment</option>
+                    <option value="Kids Cut">Kids Cut</option>
+                </select>
+
+                <label>Preferred Time (Open 10am-10pm)</label>
+                <input type="text" id="time" placeholder="e.g. Today at 7 PM" required>
+
+                <button type="submit" class="btn" style="width: 100%;">Confirm via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <h3>Salon Coiffure Ibrahim</h3>
+        <p>Salé, Morocco | <a href="tel:0661537249" style="color: white;">0661-537249</a></p>
+        <br>
+        <small>© 2025 Salon Ibrahim. Best Cuts in Town.</small>
+    </footer>
+
+    <script>
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 1. Get Data
+            var name = document.getElementById('name').value;
+            var service = document.getElementById('service').value;
+            var time = document.getElementById('time').value;
+            
+            // 2. Business Number (Pre-filled)
+            var phone = "212661537249";
+            
+            // 3. Construct Message
+            var msg = "Hello Salon Ibrahim, I'd like to book an appointment.%0A%0A" + 
+                      "Name: " + name + "%0A" + 
+                      "Service: " + service + "%0A" + 
+                      "Time: " + time;
+            
+            // 4. Send
+            window.open("https://wa.me/" + phone + "?text=" + msg, '_blank');
+        });
+    </script>
+
+</body>
+</html>
